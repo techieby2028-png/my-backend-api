@@ -7,6 +7,10 @@ const swaggerDocument = {
     },
     servers: [
       {
+        url: 'https://my-backend-api-tvmg.onrender.com',
+        description: 'Production server (Render)'
+      },
+      {
         url: 'http://localhost:3000',
         description: 'Local development server'
       }
