@@ -23,7 +23,10 @@ const connectionString = isTest
   : process.env.DATABASE_URL;
 
 const pool = connectionString
-  ? new Pool({ connectionString })
+  ? new Pool({
+      connectionString,
+      ssl: { rejectUnauthorized: false }
+    })
   : new Pool({
       host: process.env.DB_HOST || 'localhost',
       port: process.env.DB_PORT || 5432,
